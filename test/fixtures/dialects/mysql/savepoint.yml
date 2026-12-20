@@ -1,0 +1,155 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: b8747e6cf5b1f4e17eb06be13f8eeca1e18d70defba8d0e86dde670cb90c3cc7
+file:
+- statement:
+    transaction_statement:
+    - keyword: START
+    - keyword: TRANSACTION
+- statement_terminator: ;
+- statement:
+    update_statement:
+      keyword: UPDATE
+      table_reference:
+        naked_identifier: tbl
+      set_clause_list:
+        keyword: SET
+        set_clause:
+          column_reference:
+            naked_identifier: a
+          comparison_operator:
+            raw_comparison_operator: '='
+          numeric_literal: '1'
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+      keyword: SAVEPOINT
+      object_reference:
+        naked_identifier: sp1
+- statement_terminator: ;
+- statement:
+    update_statement:
+      keyword: UPDATE
+      table_reference:
+        naked_identifier: tbl
+      set_clause_list:
+        keyword: SET
+        set_clause:
+          column_reference:
+            naked_identifier: a
+          comparison_operator:
+            raw_comparison_operator: '='
+          numeric_literal: '2'
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: ROLLBACK
+    - keyword: TO
+    - keyword: SAVEPOINT
+    - object_reference:
+        naked_identifier: sp1
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+      keyword: SAVEPOINT
+      object_reference:
+        naked_identifier: sp2
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: ROLLBACK
+    - keyword: TO
+    - object_reference:
+        naked_identifier: sp2
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: ROLLBACK
+    - keyword: WORK
+    - keyword: TO
+    - keyword: SAVEPOINT
+    - object_reference:
+        naked_identifier: sp2
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: ROLLBACK
+    - keyword: WORK
+    - keyword: TO
+    - object_reference:
+        naked_identifier: sp2
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: RELEASE
+    - keyword: SAVEPOINT
+    - object_reference:
+        naked_identifier: sp2
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+      keyword: SAVEPOINT
+      object_reference:
+        quoted_identifier: '`my savepoint`'
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: RELEASE
+    - keyword: SAVEPOINT
+    - object_reference:
+        quoted_identifier: '`my savepoint`'
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+      keyword: COMMIT
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: COMMIT
+    - keyword: WORK
+    - keyword: AND
+    - keyword: 'NO'
+    - keyword: CHAIN
+    - keyword: RELEASE
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: COMMIT
+    - keyword: RELEASE
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: COMMIT
+    - keyword: 'NO'
+    - keyword: RELEASE
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: ROLLBACK
+    - keyword: AND
+    - keyword: CHAIN
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: ROLLBACK
+    - keyword: WORK
+    - keyword: AND
+    - keyword: 'NO'
+    - keyword: CHAIN
+    - keyword: 'NO'
+    - keyword: RELEASE
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: ROLLBACK
+    - keyword: RELEASE
+- statement_terminator: ;
+- statement:
+    transaction_statement:
+    - keyword: ROLLBACK
+    - keyword: 'NO'
+    - keyword: RELEASE
+- statement_terminator: ;

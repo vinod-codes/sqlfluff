@@ -3040,7 +3040,7 @@ class SetAssignmentStatementSegment(BaseSegment):
 
 
 class TransactionStatementSegment(BaseSegment):
-    """A `COMMIT`, `ROLLBACK` or `TRANSACTION` statement.
+    """A `COMMIT`, `ROLLBACK`, `SAVEPOINT` or `TRANSACTION` statement.
 
     Transaction control only. `BEGIN ... END` blocks are handled by
     `CompoundStatementSegment`, and `LEAVE` by `LeaveStatementSegment`.
@@ -3050,6 +3050,7 @@ class TransactionStatementSegment(BaseSegment):
     is a `SET TRANSACTION` characteristic and must not be accepted here.
 
     https://dev.mysql.com/doc/refman/8.0/en/commit.html
+    https://dev.mysql.com/doc/refman/8.0/en/savepoint.html
     """
 
     type = "transaction_statement"
@@ -3068,15 +3069,32 @@ class TransactionStatementSegment(BaseSegment):
             "BEGIN",
             Ref.keyword("WORK", optional=True),
         ),
+        # COMMIT [WORK] [AND [NO] CHAIN] [[NO] RELEASE]
         Sequence(
             "COMMIT",
             Ref.keyword("WORK", optional=True),
             Sequence("AND", Ref.keyword("NO", optional=True), "CHAIN", optional=True),
+            Sequence(Ref.keyword("NO", optional=True), "RELEASE", optional=True),
         ),
+        # ROLLBACK [WORK] TO [SAVEPOINT] identifier
         Sequence(
             "ROLLBACK",
             Ref.keyword("WORK", optional=True),
+            "TO",
+            Ref.keyword("SAVEPOINT", optional=True),
+            Ref("ObjectReferenceSegment"),
         ),
+        # ROLLBACK [WORK] [AND [NO] CHAIN] [[NO] RELEASE]
+        Sequence(
+            "ROLLBACK",
+            Ref.keyword("WORK", optional=True),
+            Sequence("AND", Ref.keyword("NO", optional=True), "CHAIN", optional=True),
+            Sequence(Ref.keyword("NO", optional=True), "RELEASE", optional=True),
+        ),
+        # SAVEPOINT identifier
+        Sequence("SAVEPOINT", Ref("ObjectReferenceSegment")),
+        # RELEASE SAVEPOINT identifier
+        Sequence("RELEASE", "SAVEPOINT", Ref("ObjectReferenceSegment")),
     )
 
 
